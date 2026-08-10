@@ -21,11 +21,13 @@ body {
   color: var(--ink);
   background: var(--paper);
   line-height: 1.6;
+  overflow-x: hidden;
 }
 
 img,
 video {
   max-width: 100%;
+  height: auto;
 }
 
 h1,
@@ -76,10 +78,15 @@ header {
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
+  min-width: 0;
   color: #fff;
   text-decoration: none;
   font-weight: 800;
   letter-spacing: 0;
+}
+
+.brand span {
+  overflow-wrap: anywhere;
 }
 
 .company-logo {
@@ -101,6 +108,7 @@ nav[aria-label="Main navigation"] a {
   font-weight: 700;
   padding: 0.65rem 0.75rem;
   border-radius: 6px;
+  text-align: center;
 }
 
 nav[aria-label="Main navigation"] a:hover {
@@ -153,6 +161,7 @@ nav[aria-label="Main navigation"] a:hover {
 .hero-content p {
   max-width: 620px;
   font-size: 1.08rem;
+  overflow-wrap: break-word;
 }
 
 .eyebrow {
@@ -267,6 +276,7 @@ button:hover {
 
 .trip-summary {
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .trip-summary table {
@@ -328,6 +338,7 @@ main > h1 {
 .contact-form input,
 .contact-form select,
 .contact-form textarea {
+  min-height: 44px;
   width: 100%;
   padding: 0.75rem;
   font: inherit;
@@ -425,6 +436,8 @@ footer {
 
 footer nav {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 0.75rem;
 }
 
@@ -442,6 +455,7 @@ footer nav {
   header {
     grid-template-columns: 1fr;
     text-align: center;
+    gap: 0.75rem;
   }
 
   .brand {
@@ -450,10 +464,15 @@ footer nav {
 
   nav[aria-label="Main navigation"] {
     grid-template-columns: repeat(2, 1fr);
+    width: 100%;
   }
 
   .hero {
-    min-height: 520px;
+    min-height: 460px;
+  }
+
+  .hero-content {
+    padding: 1.5rem 1rem;
   }
 
   .hero::after {
@@ -467,5 +486,77 @@ footer nav {
   footer {
     flex-direction: column;
     text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: clamp(1.85rem, 12vw, 2.7rem);
+  }
+
+  h2 {
+    font-size: 1.45rem;
+  }
+
+  header {
+    padding: 0.75rem;
+  }
+
+  .company-logo {
+    width: 64px;
+    height: 46px;
+  }
+
+  nav[aria-label="Main navigation"] {
+    gap: 0.35rem;
+  }
+
+  nav[aria-label="Main navigation"] a,
+  .button-link,
+  button {
+    min-height: 44px;
+    padding: 0.75rem 0.6rem;
+  }
+
+  .hero {
+    min-height: 420px;
+  }
+
+  .hero-content p {
+    font-size: 1rem;
+  }
+
+  .intro,
+  .adventure-details,
+  .trip-summary,
+  .contact-info,
+  .contact-form,
+  .reservation-card,
+  .team,
+  main > h1 {
+    margin-left: 0.75rem;
+    margin-right: 0.75rem;
+  }
+
+  .adventure-gallery,
+  .feature-grid,
+  .trip-options,
+  .team-profiles {
+    grid-template-columns: 1fr;
+  }
+
+  .adventure-gallery img,
+  .team-profiles img,
+  .trip-card img {
+    height: auto;
+    max-height: 360px;
+  }
+
+  .direct-contact-actions {
+    flex-direction: column;
+  }
+
+  .direct-contact-actions .button-link {
+    width: 100%;
   }
 }

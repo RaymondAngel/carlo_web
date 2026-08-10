@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://raymondangel.github.io/carlo_web/sitemap.xml
